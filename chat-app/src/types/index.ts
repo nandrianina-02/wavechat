@@ -1,6 +1,5 @@
 export interface User {
   email: string;
-  email: string;
   phone: string;
   bio: string;
   status: string;
@@ -11,6 +10,7 @@ export interface User {
   avatar: string;
   isOnline: boolean;
   lastSeen?: string;
+  initials?: string;  // ← add this
 }
 
 export interface Message {
@@ -49,4 +49,15 @@ export interface MessagesState {
   byConversationId: Record<string, Message[]>;
   isLoading: boolean;
   isSending: boolean;
+}
+
+export interface ProfileFormData {
+  name: string;
+  username: string;
+  email: string;
+  phone: string;
+  bio: string;
+  status: string;
+  statusMessage: string;
+  avatar?: string;
 }

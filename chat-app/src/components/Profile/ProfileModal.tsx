@@ -37,6 +37,32 @@ export default function ProfileModal({ isOpen, onClose }: Props) {
     avatar:        currentUser?.avatar,
   })
 
+// Avec appel backend
+  const handleSave = async () => {
+    try {
+      const res = await fetch('http://localhost:5000/api/users/me', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+        body: JSON.stringify(form),
+      })
+
+      if (!res.ok) {
+        const err = await res.json()
+        alert(err.message ?? 'Erreur lors de la sauvegarde')
+        return
+      }
+
+      dispatch(updateProfile(form))
+      setSaved(true)
+      setTimeout(() => setSaved(false), 2500)
+    } catch {
+      alert('Erreur réseau')
+    }
+  }
+
   // Sync si currentUser change
   useEffect(() => {
     if (currentUser) {
@@ -89,15 +115,9 @@ export default function ProfileModal({ isOpen, onClose }: Props) {
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
 
-  const handleSave = () => {
-    dispatch(updateProfile(form))
-    setSaved(true)
-    setTimeout(() => setSaved(false), 2500)
-  }
-
   const initials = form.name
     .split(' ')
-    .map((w: any[]) => w[0])
+    .map((w: string) => w[0])
     .join('')
     .toUpperCase()
     .slice(0, 2) || 'ME'

@@ -99,7 +99,7 @@ const conversationsSlice = createSlice({
         const exists = state.items.find(c => c.id === action.payload.id);
         if (!exists) state.items.unshift(action.payload);
         state.activeConversationId = action.payload.id;
-      });
+      })
   },
 });
 

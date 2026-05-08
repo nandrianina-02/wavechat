@@ -8,6 +8,12 @@ const toUser = (data: any): User => ({
   name: data.user.username,
   avatar: data.user.avatar ?? '',
   isOnline: true,
+  email: '',
+  phone: '',
+  bio: '',
+  status: '',
+  statusMessage: '',
+  username: ''
 });
 
 export const login = createAsyncThunk('auth/login', async (
@@ -56,6 +62,7 @@ const initialState: AuthState = {
   user: undefined
 };
 
+
 const authSlice = createSlice({
   name: 'auth',
   initialState,
@@ -65,6 +72,22 @@ const authSlice = createSlice({
       state.currentUser = null;
       state.error = null;
       localStorage.removeItem('token');
+    },
+    setCurrentUser(state, action: PayloadAction<any>) {
+      const u = action.payload
+      state.currentUser = {
+        id:            u._id ?? u.id,
+        name:          u.name ?? u.username,
+        username:      u.username ?? '',
+        email:         u.email ?? '',
+        phone:         u.phone ?? '',
+        bio:           u.bio ?? '',
+        status:        u.status ?? 'online',
+        statusMessage: u.statusMessage ?? '',
+        avatar:        u.avatar ?? '',
+        isOnline:      u.isOnline ?? true,
+      }
+      state.isAuthenticated = true
     },
   },
   extraReducers: builder => {
@@ -92,5 +115,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { logout } = authSlice.actions;
+export const { logout, setCurrentUser } = authSlice.actions;
 export default authSlice.reducer;
