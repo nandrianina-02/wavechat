@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+/* ============================================
+   SCROLLBARS MODERNES — WaveChat
+   Compatible : Chrome, Edge, Safari (webkit)
+   Firefox : scrollbar-width + scrollbar-color
+   ============================================ */
+
+/* ── Scrollbar fine et discrète (style app dark) ── */
+:root {
+  --scrollbar-width: 4px;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb-active: rgba(255, 255, 255, 0.28);
+  --scrollbar-radius: 10px;
+}
+
+/* Webkit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: var(--scrollbar-radius);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--scrollbar-radius);
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* ── Variante : scrollbar complètement cachée ── */
+/* Utilisée avec la classe Tailwind "scrollbar-hide" */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Variante : scrollbar accentuée (bleu WaveChat) ── */
+/* Utiliser la classe "scrollbar-accent" sur un élément précis */
+.scrollbar-accent::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-accent::-webkit-scrollbar-thumb {
+  background: rgba(34, 81, 204, 0.4);
+  border-radius: 10px;
+}
+.scrollbar-accent::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 81, 204, 0.7);
+}
+.scrollbar-accent {
+  scrollbar-color: rgba(34, 81, 204, 0.4) transparent;
+}
+
+/* ── Variante : scrollbar large pour zones de contenu ── */
+.scrollbar-wide::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-wide::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  margin: 4px 0;
+}
+.scrollbar-wide::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.scrollbar-wide::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Apparition au hover uniquement ── */
+/* La scrollbar apparaît seulement quand on survole le conteneur */
+.scrollbar-on-hover::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+.scrollbar-on-hover:hover::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ── Smooth scroll global ── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Sélection de texte dans les messages ── */
+::selection {
+  background: rgba(34, 81, 204, 0.35);
+  color: inherit;
+}
